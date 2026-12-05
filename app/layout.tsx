@@ -3,6 +3,7 @@ import { Inconsolata } from 'next/font/google';
 import type { Metadata } from 'next';
 // import type { User as AuthUser } from '@supabase/supabase-js';
 // import getAuthUser from '@/lib/auth/getAuthUser';
+import { ThemeProviderWrapper } from '@/components/Templates/ThemeProviderWrapper';
 import Header from '@/components/Organisms/Header';
 import Main from '@/components/Templates/Main';
 import Footer from '@/components/Organisms/Footer';
@@ -24,9 +25,11 @@ export default async function RootLayout({
   return (
     <html lang='en' className='select-none'>
       <body className={fnt.className}>
-        <Header user={null} />
-        <Main>{children}</Main>
-        <Footer />
+        <ThemeProviderWrapper>
+          <Header user={null} />
+          <Main>{children}</Main>
+          <Footer />
+        </ThemeProviderWrapper>
       </body>
     </html>
   );
