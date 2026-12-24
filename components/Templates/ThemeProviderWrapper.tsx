@@ -1,17 +1,12 @@
 'use client';
 
-import { Theme, createTheme, ThemeProvider } from '@mui/material/styles';
-import { createContext, useMemo, useEffect } from 'react';
+import { useMemo, useEffect } from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
+import ThemeContext from '@/lib/context/ThemeContext';
 import CssBaseline from '@mui/material/CssBaseline';
 
-type ThemeContext = {
-  theme: Theme,
-};
-
-export const ThemeContext = createContext<ThemeContext | undefined>(undefined);
-
-export function ThemeProviderWrapper({ children }: { children: React.ReactNode }) {
+export default function ThemeProviderWrapper({ children }: { children: React.ReactNode }) {
   const theme = useMemo(
     () =>
       createTheme({
