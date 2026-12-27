@@ -1,24 +1,18 @@
 'use client';
 
-import { Theme, createTheme, ThemeProvider } from '@mui/material/styles';
-import { createContext, useMemo, useEffect } from 'react';
+import { useMemo, useEffect } from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
+import ThemeContext from '@/lib/context/ThemeContext';
 import CssBaseline from '@mui/material/CssBaseline';
 
-type ThemeContext = {
-  theme: Theme,
-};
-
-export const ThemeContext = createContext<ThemeContext | undefined>(undefined);
-
-export function ThemeProviderWrapper({ children }: { children: React.ReactNode }) {
+export default function ThemeProviderWrapper({ children }: { children: React.ReactNode }) {
   const theme = useMemo(
     () =>
       createTheme({
         palette: {
           primary: { main: '#2e7d32', light: '#e8f5e9', contrastText: '#333333' },
-          secondary: { main: '#256b29', light: '#a5d6a7', contrastText: '#666666' },
-          background: { default: '#ffffff', paper: '#f7f9f7' },
+          background: { default: '#ffffff' },
           error: { main: '#d32f2f' },
           warning: { main: '#f57c00' },
         },
@@ -40,21 +34,26 @@ export function ThemeProviderWrapper({ children }: { children: React.ReactNode }
     const primaryColor = theme.palette.primary.main;
     const primaryLight = theme.palette.primary.light;
     const primaryText = theme.palette.primary.contrastText;
-    const secondaryColor = theme.palette.secondary.main;
-    const secondaryBorder = theme.palette.secondary.light;
-    const secondaryText = theme.palette.secondary.contrastText;
     const primaryBackground = theme.palette.background.default;
-    const secondaryBackground = theme.palette.background.paper;
-    root.style.setProperty('--color-primary', primaryColor);
-    root.style.setProperty('--light-primary', primaryLight);
-    root.style.setProperty('--text-primary', primaryText);
-    root.style.setProperty('--color-secondary', secondaryColor);
-    root.style.setProperty('--color-border', secondaryBorder);
-    root.style.setProperty('--text-secondary', secondaryText);
-    root.style.setProperty('--background-primary', primaryBackground);
-    root.style.setProperty('--background-secondary', secondaryBackground);
-    root.style.setProperty('--danger', theme.palette.error.main);
-    root.style.setProperty('--warning', theme.palette.warning.main);
+    const danger = theme.palette.error.main;
+    const warning = theme.palette.warning.main;
+    const shadow = '0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)';
+    const shadowLg = '0 8px 24px rgba(0, 0, 0, 0.12)';
+    root.style.setProperty('--primary', primaryColor);
+    root.style.setProperty('--primary-hover', '#256b29');
+    root.style.setProperty('--primary-light', primaryLight);
+    root.style.setProperty('--primary-border', '#a5d6a7');
+    root.style.setProperty('--text', primaryText);
+    root.style.setProperty('--text-light', '#666666');
+    root.style.setProperty('--text-muted', '#888888');
+    root.style.setProperty('--bg', primaryBackground);
+    root.style.setProperty('--bg-secondary', '#f7f9f7');
+    root.style.setProperty('--border', '#e0e0e0');
+    root.style.setProperty('--border-light', '#eeeeee');
+    root.style.setProperty('--danger', danger);
+    root.style.setProperty('--warning', warning);
+    root.style.setProperty('--shadow', shadow);
+    root.style.setProperty('--shadow-lg', shadowLg);
   }, [theme]);
 
   return (

@@ -7,7 +7,7 @@ import Link from 'next/link';
 // export default function Header({ user }: { user: AuthUser | null }) {
 export default function Header({ user }: { user: string | null }) {
   return (
-    <header className='fixed bg-[color:var(--color-primary)] w-full h-10 z-20'>
+    <header className='fixed bg-[color:var(--primary)] w-full h-10 z-20'>
       <div className='flex justify-between max-w-screen-xl w-full h-full px-4 mx-auto'>
         {
           !user
